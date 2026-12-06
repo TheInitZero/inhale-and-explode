@@ -19,6 +19,7 @@ function everyTick() {
   var $particle = Particle.createParticle();
   $particleContainer.append($particle);
   $particles.push($particle);
+  Particle.controlPopulation($particles, $particleContainer);
 }
 
 /**

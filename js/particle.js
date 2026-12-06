@@ -166,3 +166,20 @@ export function explode($particles, maxParticles = 200) {
     : $particles;
   $particlesToExplode.forEach(addDisperseClass);
 }
+
+/**
+ * @param {Array<HTMLDivElement>} $particles
+ * @param {HTMLDivElement} $particleContainer
+ * @param {number} [maxParticles=200]
+ * @returns {[Array<HTMLDivElement>, HTMLDivElement]}
+ */
+export function controlPopulation(
+  $particles,
+  $particleContainer,
+  maxParticles = 200
+) {
+  var populationExceeded = $particles.length > maxParticles;
+  if (!populationExceeded) return [$particles, $particleContainer];
+  $particleContainer.removeChild($particles.shift());
+  return [$particles, $particleContainer];
+}

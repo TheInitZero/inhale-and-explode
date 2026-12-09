@@ -7,14 +7,14 @@
 export function random(min, max, shouldReturnFloat = false) {
   if (min > max) {
     throw new Error(
-      `Invalid arguments. max=${max} should be greater than or equal to min=${min}.`
+      `Invalid arguments. max=${max} should be greater than or equal to min=${min}.`,
     );
   }
 
   if (min == max) return min;
-  var diff = max - min;
-  var addition = diff * Math.random();
-  var result = min + addition;
+  const diff = max - min;
+  const addition = diff * Math.random();
+  const result = min + addition;
 
   if (shouldReturnFloat) {
     // Round upto 2 decimal places
@@ -37,9 +37,9 @@ export function interpolate(
   currentScaleMin,
   currentScaleMax,
   newScaleMin = 0,
-  newScaleMax = 1
+  newScaleMax = 1,
 ) {
-  var standardNormalization =
+  const standardNormalization =
     (value - currentScaleMin) / (currentScaleMax - currentScaleMin);
 
   return (newScaleMax - newScaleMin) * standardNormalization + newScaleMin;
@@ -51,9 +51,9 @@ export function interpolate(
  * @returns {[number, number]}
  */
 export function convertPolarToCartesian(angle, distance) {
-  var angleInRadians = convertDegreesToRadians(angle);
-  var x = Math.cos(angleInRadians) * distance;
-  var y = Math.sin(angleInRadians) * distance;
+  const angleInRadians = convertDegreesToRadians(angle);
+  const x = Math.cos(angleInRadians) * distance;
+  const y = Math.sin(angleInRadians) * distance;
   return [x, y];
 }
 
